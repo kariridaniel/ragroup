@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ShopProvider, useShop } from './context/ShopContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { ProductComparisonModal } from './components/ProductComparisonModal';
+import { AdminLoginModal } from './components/AdminLoginModal';
 
 // Views
 import { HomeView } from './views/HomeView';
@@ -27,11 +28,82 @@ import { PolicyView } from './views/PolicyView';
 import { Home, Layers, Search, ShoppingBag, User } from 'lucide-react';
 
 const AppContent: React.FC = () => {
-  const { activeView, setActiveView, cart, setIsCartDrawerOpen } = useShop();
+  const {
+    activeView,
+    setActiveView,
+    cart,
+    setIsCartDrawerOpen,
+    currentUser,
+    isAdminModalOpen,
+    setIsAdminModalOpen,
+  } = useShop();
 
   const totalCartCount = cart.reduce((s, i) => s + i.quantity, 0);
 
+  // Global Keyboard Shortcut: Ctrl + Shift + A or Cmd + Shift + A to open Admin Login
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        if (currentUser?.role === 'admin') {
+          setActiveView('admin');
+        } else {
+          setIsAdminModalOpen(true);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [currentUser, setActiveView, setIsAdminModalOpen]);
+
+  // Support #admin in URL hash to trigger login modal
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash.toLowerCase() === '#admin' || window.location.hash.toLowerCase() === '#/admin') {
+        if (currentUser?.role === 'admin') {
+          setActiveView('admin');
+        } else {
+          setIsAdminModalOpen(true);
+        }
+      }
+    };
+
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+    return () => window.removeEventListener('hashchange', checkHash);
+  }, [currentUser, setActiveView, setIsAdminModalOpen]);
+
   const renderActiveView = () => {
+    // Admin route protection: If non-admin tries to view admin page directly, redirect or prompt login
+    if (activeView === 'admin' && currentUser?.role !== 'admin') {
+      return (
+        <div className="max-w-md mx-auto my-16 p-8 bg-white rounded-3xl shadow-xl text-center space-y-4 border border-slate-200">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl">
+            🔒
+          </div>
+          <h2 className="text-xl font-bold text-slate-900">Restricted Admin Area</h2>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            Administrative credentials are required to view store operations, inventory management, and orders.
+          </p>
+          <div className="pt-2 flex flex-col gap-2">
+            <button
+              onClick={() => setIsAdminModalOpen(true)}
+              className="w-full py-2.5 bg-[#07162D] hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-colors shadow-md"
+            >
+              Log In as Administrator
+            </button>
+            <button
+              onClick={() => setActiveView('home')}
+              className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition-colors"
+            >
+              Return to Storefront
+            </button>
+          </div>
+        </div>
+      );
+    }
+
     switch (activeView) {
       case 'home':
         return <HomeView />;
@@ -86,6 +158,10 @@ const AppContent: React.FC = () => {
       <CartDrawer />
       <ProductComparisonModal />
       <WhatsAppButton />
+      <AdminLoginModal
+        isOpen={isAdminModalOpen}
+        onClose={() => setIsAdminModalOpen(false)}
+      />
 
       {/* Mobile Bottom Navigation Bar (Home | Categories | Search | Cart | Account) */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#07162D] text-slate-300 border-t border-slate-800 px-4 py-2 flex items-center justify-around shadow-2xl">

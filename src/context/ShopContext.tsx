@@ -106,7 +106,10 @@ interface ShopContextType {
 
   // Auth
   login: (email: string, role?: 'customer' | 'admin', name?: string) => void;
+  loginAdmin: (username: string, password: string) => boolean;
   logout: () => void;
+  isAdminModalOpen: boolean;
+  setIsAdminModalOpen: (open: boolean) => void;
 }
 
 const ShopContext = createContext<ShopContextType | undefined>(undefined);
@@ -213,6 +216,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [deliveryCounty, setDeliveryCounty] = useState<string>('nairobi');
   const [deliveryMethod, setDeliveryMethod] = useState<'standard' | 'express' | 'pickup'>('standard');
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState<boolean>(false);
 
   // Persistence hooks
   useEffect(() => {
@@ -529,8 +533,28 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCurrentUser(user);
   };
 
+  const loginAdmin = (username: string, password: string): boolean => {
+    if (username.trim().toLowerCase() === 'dan' && password === '12345678') {
+      const adminUser: User = {
+        id: 'usr-admin-dan',
+        name: 'Dan (Administrator)',
+        email: 'dan@ragroup.co.ke',
+        phone: '+254 700 000 000',
+        role: 'admin',
+        county: 'Nairobi',
+        town: 'Westlands HQ',
+        address: 'RA Group Enterprise Center',
+      };
+      setCurrentUser(adminUser);
+      localStorage.setItem('ragroup_user', JSON.stringify(adminUser));
+      return true;
+    }
+    return false;
+  };
+
   const logout = () => {
     setCurrentUser(null);
+    localStorage.removeItem('ragroup_user');
   };
 
   return (
@@ -590,7 +614,10 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
         deleteCoupon,
         updateSettings,
         login,
+        loginAdmin,
         logout,
+        isAdminModalOpen,
+        setIsAdminModalOpen,
       }}
     >
       {children}

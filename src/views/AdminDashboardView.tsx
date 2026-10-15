@@ -44,6 +44,8 @@ export const AdminDashboardView: React.FC = () => {
     settings,
     updateSettings,
     setActiveView,
+    currentUser,
+    logout,
   } = useShop();
 
   const [activeTab, setActiveTab] = useState<
@@ -228,12 +230,36 @@ export const AdminDashboardView: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="bg-slate-800/80 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs">
+              D
+            </div>
+            <div className="text-left text-xs">
+              <span className="block font-bold text-white leading-tight">
+                {currentUser?.name || 'Dan (Administrator)'}
+              </span>
+              <span className="block text-[10px] text-emerald-400 font-medium">
+                Active Session · dan
+              </span>
+            </div>
+          </div>
+
           <button
             onClick={() => setActiveView('home')}
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition-colors"
+            className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition-colors cursor-pointer"
           >
-            Switch to Public Storefront
+            Storefront
+          </button>
+
+          <button
+            onClick={() => {
+              logout();
+              setActiveView('home');
+            }}
+            className="px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+          >
+            Lock & Exit
           </button>
         </div>
       </div>

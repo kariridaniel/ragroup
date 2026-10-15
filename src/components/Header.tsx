@@ -110,27 +110,6 @@ export const Header: React.FC = () => {
             >
               Track Order
             </button>
-
-            {/* Quick Demo Role Switcher */}
-            <div className="flex items-center gap-1 text-[11px] bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700">
-              <span className="text-slate-400">Mode:</span>
-              <button
-                onClick={() => login('admin@ragroup.co.ke', 'admin', 'Admin Daniel')}
-                className={`px-1.5 py-0.5 rounded font-medium transition-colors ${
-                  currentUser?.role === 'admin' ? 'bg-[#FACC15] text-[#07162D]' : 'hover:text-white'
-                }`}
-              >
-                Admin
-              </button>
-              <button
-                onClick={() => login('daniel.kariuki@gmail.com', 'customer', 'Daniel Kariuki')}
-                className={`px-1.5 py-0.5 rounded font-medium transition-colors ${
-                  currentUser?.role === 'customer' ? 'bg-[#2563EB] text-white' : 'hover:text-white'
-                }`}
-              >
-                Customer
-              </button>
-            </div>
           </div>
         </div>
       </div>
@@ -332,18 +311,9 @@ export const Header: React.FC = () => {
                         login('daniel.kariuki@gmail.com', 'customer', 'Daniel Kariuki');
                         setIsUserMenuOpen(false);
                       }}
-                      className="w-full py-1.5 bg-[#2563EB] text-white text-xs font-semibold rounded hover:bg-blue-600 transition-colors"
+                      className="w-full py-2 bg-[#2563EB] hover:bg-blue-600 text-white text-xs font-semibold rounded-lg transition-colors shadow-sm"
                     >
                       Sign In as Customer
-                    </button>
-                    <button
-                      onClick={() => {
-                        login('admin@ragroup.co.ke', 'admin', 'Admin Daniel');
-                        setIsUserMenuOpen(false);
-                      }}
-                      className="w-full py-1.5 bg-slate-100 text-slate-800 text-xs font-semibold rounded hover:bg-slate-200 transition-colors"
-                    >
-                      Sign In as Admin
                     </button>
                   </div>
                 )}

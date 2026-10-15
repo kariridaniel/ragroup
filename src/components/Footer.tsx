@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 
 export const Footer: React.FC = () => {
-  const { setActiveView } = useShop();
+  const { setActiveView, setIsAdminModalOpen } = useShop();
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -192,21 +192,36 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Legal Links */}
-        <div className="pt-6 flex flex-wrap items-center justify-end gap-6 text-xs text-slate-400">
-          <button
-            onClick={() => setActiveView('policy', { filterType: 'terms' })}
-            className="hover:text-white transition-colors"
-          >
-            Terms & Conditions
-          </button>
-          <span>|</span>
-          <button
-            onClick={() => setActiveView('policy', { filterType: 'privacy' })}
-            className="hover:text-white transition-colors"
-          >
-            Privacy Policy
-          </button>
+        {/* Bottom Legal & Staff Links */}
+        <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+          <p className="text-[11px] text-slate-500">
+            © 2025 RA Group Kenya. Licensed & regulated e-commerce platform.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-5 text-xs text-slate-400">
+            <button
+              onClick={() => setActiveView('policy', { filterType: 'terms' })}
+              className="hover:text-white transition-colors"
+            >
+              Terms & Conditions
+            </button>
+            <span>|</span>
+            <button
+              onClick={() => setActiveView('policy', { filterType: 'privacy' })}
+              className="hover:text-white transition-colors"
+            >
+              Privacy Policy
+            </button>
+            <span>|</span>
+            <button
+              onClick={() => setIsAdminModalOpen(true)}
+              className="text-slate-600 hover:text-slate-300 transition-colors flex items-center gap-1 group cursor-pointer"
+              title="Staff Portal (Restricted)"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-700 group-hover:bg-[#FF5722] transition-colors" />
+              <span>Staff Portal</span>
+            </button>
+          </div>
         </div>
       </div>
     </footer>
