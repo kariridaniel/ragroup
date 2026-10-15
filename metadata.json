@@ -1,0 +1,6 @@
+{
+  "name": "RA GROUP GENERAL SHOP",
+  "description": "Kenya's Premier Multi-Category E-Commerce Platform. Everything You Need, All in One Place.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
